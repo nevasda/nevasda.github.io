@@ -1,7 +1,7 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0}body:focus-within{scroll-behavior:smooth}
 #nv{--ink:#121315;--sub:#50545d;--rule:#e4e6e9;--blue:#1846c9;--paper:#fff;--soft:#f5f6f8;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.016em;text-align:left;background:var(--paper);color:var(--ink);margin:auto;container:nv / inline-size;color-scheme:light;isolation:isolate;overflow-wrap:break-word}
 #nv *{box-sizing:border-box}#nv :where(p,h1,h2,h3,h4,figure){margin:0;padding:0;color:inherit;font:inherit;letter-spacing:inherit}#nv :where(a,button,summary){color:inherit;text-decoration:none;cursor:pointer;background:none;font:inherit;letter-spacing:inherit;padding:0;border:0;box-shadow:none}#nv :focus-visible{outline:3px solid #4779ff;outline-offset:4px}#nv a:hover,#nv summary:hover{color:var(--blue)}#nv [id]{scroll-margin-top:16px}#nv img{display:block;width:100%;height:auto;margin:0}#nv .wrap{width:min(90%,1120px);margin-inline:auto}
-#nv[lang=en] [lang=de],#nv[lang=de] [lang=en]{display:none!important}
+
 #nv .nav,#nv .links,#nv .langs,#nv .action,#nv .btn,#nv .bank,#nv .foot,#nv .row{display:flex;align-items:center}
 #nv .nav{justify-content:space-between;min-height:74px;font-weight:600;font-size:14px}
 #nv .logo{font-size:25px;font-weight:830;letter-spacing:-.065em}#nv .links{gap:clamp(16px,3cqw,42px)}
@@ -77,7 +77,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0}body:foc
 #nv a.ph:hover{color:inherit}
 @container nv (max-width:500px){#nv .row{gap:12px}#nv .nav a:not(.logo){padding-block:12px}#nv .links{flex-wrap:wrap}#nv h4{font-size:18px}}
 @media print{#nv .nav,#nv .action,#nv .foot{display:none}#nv .product,#nv .game,#nv .line{break-inside:avoid}#nv .section{padding-top:32px}}#nv .skill{border-top:1px solid var(--rule);padding:19px 0}#nv .skill .small{margin-bottom:13px;font-size:13px}#nv .download,#nv .profiles{display:flex;justify-content:center;align-items:center;gap:8px 18px;font-size:14px;flex-wrap:wrap;margin:15px auto 0}#nv .download a,#nv .profiles a{color:var(--blue);font-weight:620;padding:10px 0}#nv .download a:hover,#nv .profiles a:hover{text-decoration:underline}#nv .profiles{margin:28px auto;font-size:17px}#nv .profiles span{color:#626977}#nv .tech{color:#384c52;font-size:13px;font-weight:600;margin-top:16px}#nv .row{row-gap:5px}
-@container nv (max-width:680px){#nv .promo.loaded{height:auto;max-height:none;padding:26px 0 48px}#nv .skill{padding:10px 0}#nv #expertise .gallery{grid-template-columns:1fr;gap:10px}#nv .skill .small{margin-bottom:4px}#nv .tech{margin-top:12px}#nv .promo:not(.loaded) .icon{width:30%}#nv .links{font-size:12px}}#nv .metric{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:34px}#nv .metric a{font-size:14px;line-height:1.35;color:var(--sub)}#nv .metric b{display:block;color:var(--ink);font-size:34px;letter-spacing:-.05em}#nv .profiles [aria-disabled=true]{cursor:default;border-bottom:1px dashed #7e8390}#nv .profiles a{border-bottom:1px solid}#nv .gallery .game h4{overflow-wrap:anywhere}
+@container nv (max-width:680px){#nv .skill{padding:10px 0}#nv #expertise .gallery{grid-template-columns:1fr;gap:10px}#nv .skill .small{margin-bottom:4px}#nv .tech{margin-top:12px}#nv .links{font-size:12px}}#nv .metric{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:34px}#nv .metric a{font-size:14px;line-height:1.35;color:var(--sub)}#nv .metric b{display:block;color:var(--ink);font-size:34px;letter-spacing:-.05em}#nv .profiles a{border-bottom:1px solid}#nv .gallery .game h4{overflow-wrap:anywhere}
 @container nv (max-width:680px){#nv .metric{margin-top:15px}#nv .metric b{font-size:26px}#nv #expertise .skill{display:grid;grid-template-columns:30px 1fr}#nv .skill p{grid-column:2}#nv .nav .links{display:flex;gap:5px 10px;justify-content:space-between;flex-wrap:wrap}}
 #nv .langs a{display:grid;place-items:center}
 #nv .download a{display:inline-flex;align-items:center;min-height:44px}
@@ -86,7 +86,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0}body:foc
 #nv .art .device-link:hover .ph{transform:rotate(6deg) translateY(-2%)}
 #nv #vegan .art .ph{transform:rotate(-9deg)}
 #nv #vegan .art a:hover .ph{transform:rotate(-6deg) translateY(-2%)}
-#nv .glass .vegan-screen{object-fit:fill!important}
+#nv .glass .vegan-screen{object-fit:cover!important;object-position:top}
 #nv .glass .yogurt-screen{object-fit:contain!important}
 #nv .copy .row .mini{width:40px;height:40px;border-radius:22%}
 #nv .art .glass:has(.ui){display:block}

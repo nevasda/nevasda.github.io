@@ -18,6 +18,8 @@ try {
     assert.equal(await page.locator('#products article').count(),3)
     assert.equal(await page.locator('#games article').count(),6)
     assert.equal(await page.locator('#expertise .skill').count(),6)
+    assert.equal(await page.locator('a[download]').count(),4)
+    assert.equal(await page.locator('.langs a:visible').count(),2)
     for (const link of await page.locator('a[download]').all()) {
       const file = await link.getAttribute('download')
       const pending = page.waitForEvent('download')
@@ -57,6 +59,7 @@ try {
       if([390,1440].includes(width)) await page.screenshot({path:'screenshots/'+locale+'-'+width+'.png',fullPage:true})
     }
     await page.locator('.langs a:not([aria-current])').click()
+    await page.waitForLoadState('domcontentloaded')
     assert.notEqual(await page.locator('html').getAttribute('lang'),locale)
     await page.close()
   }
