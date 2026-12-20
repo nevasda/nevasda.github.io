@@ -86,7 +86,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0}body:foc
 #nv .art .device-link:hover .ph{transform:rotate(6deg) translateY(-2%)}
 #nv #vegan .art .ph{transform:rotate(-9deg)}
 #nv #vegan .art a:hover .ph{transform:rotate(-6deg) translateY(-2%)}
-#nv .glass .vegan-screen{object-fit:cover!important;object-position:top}
+#nv .glass .vegan-screen{object-fit:fill!important}
 #nv .glass .yogurt-screen{object-fit:contain!important}
 #nv .copy .row .mini{width:40px;height:40px;border-radius:22%}
 #nv .art .glass:has(.ui){display:block}
@@ -109,3 +109,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0}body:foc
  #nv[lang=de] h2{font-size:min(7.5cqw,34px);hyphens:auto}
 }
 @media (prefers-reduced-motion:reduce){html,body:focus-within{scroll-behavior:auto}}
+
+#nv[lang=de] .split h2{hyphens:manual;overflow-wrap:break-word}
+@container nv (min-width:681px){#nv[lang=de] #about h2{font-size:clamp(28px,3.42cqw,42px)}}
+#nv .glass .yogurt-screen{object-fit:cover!important}
