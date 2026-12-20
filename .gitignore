@@ -1,0 +1,18 @@
+# Local development and browser test output
+node_modules/
+playwright-report/
+test-results/
+screenshots/
+.DS_Store
+Thumbs.db
+*.log
+
+# Keep credentials and machine configuration out of the web root
+.env
+.env.*
+*.pem
+*.p8
+*.p12
+*.key
+*.mobileprovision
+.netrc
