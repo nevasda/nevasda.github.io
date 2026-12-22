@@ -14,17 +14,23 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0}body:foc
 #nv .action{justify-content:center;gap:26px;margin:26px 0 0;font-weight:600;font-size:15px}
 #nv .btn{min-height:46px;padding:0 23px;border-radius:28px;background:#131416;color:white;gap:12px;transition:transform .28s,background .28s}
 #nv .btn:hover{background:#303239;transform:translateY(-2px);color:white}
-#nv .fan{position:relative;width:min(79%,835px);margin:clamp(38px,4.2cqw,62px) auto 0;aspect-ratio:1.71/1}
+#nv .fan{position:relative;width:min(100%,1020px);margin:clamp(38px,4.2cqw,62px) auto 0;aspect-ratio:1.87/1}
 #nv .ph{position:absolute;background:#101112;padding:.72%;border-radius:16% / 7.7%;box-shadow:0 0 0 1px #555,0 0 0 3px #bab9b7,0 0 0 4px #747573,0 13px 15px -8px #0003,0 33px 40px -20px #0003;width:28.2%;aspect-ratio:.474;top:0;left:35.9%;transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:2}
 #nv .glass{width:100%;height:100%;border-radius:14% / 6.7%;background:#fff;overflow:hidden;position:relative;display:grid;place-items:center;align-content:center;gap:6%;color:#14201f}
 #nv .center .glass:after, #nv #tasma .glass:after{content:"";position:absolute;top:2.1%;left:34%;width:32%;height:4.6%;background:#08090a;border-radius:44px}
 #nv .ph img.ui{height:100%;width:100%;object-fit:cover}#nv .glass:has(.ui){display:block}
-#nv .left,#nv .right{z-index:1;top:8%;width:25%;left:11%;transform:rotate(-11deg)}
-#nv .right{left:64%;transform:rotate(11deg)}
-#nv .left .glass{background:#ffdfd3}#nv .right .glass{background:#ddf6e8}
+#nv .fan .ph{padding:.56%;width:23%;left:25.45%;transform:rotate(var(--angle))}
+#nv .fan .center{--angle:-2deg}
+#nv .fan .yogurt{left:51.55%;--angle:2deg}
+#nv .fan .ski,#nv .fan .coffee{z-index:1;top:10%;width:21.5%;padding:.52%}
+#nv .fan .ski{left:3.85%;--angle:-10deg}
+#nv .fan .coffee{left:74.65%;--angle:10deg}
+/* Show the game area of each App Store image inside the phone. */
+#nv .fan .ski img.ui{transform:scale(1.2);transform-origin:center bottom}
+#nv .fan .coffee img.ui{transform:translateY(-10.6%) scale(1.16,1.31)}
+#nv .fan .ph:is(:hover,:focus-visible){transform:translateY(-2.2%) rotate(var(--angle))}
 #nv .glass b{font-size:clamp(11px,2.4cqw,29px);line-height:1;letter-spacing:-.055em;font-weight:750}
 #nv .glass .icon{width:55%;border-radius:23%;box-shadow:0 12px 20px -8px #1a090729}
-#nv .left:hover{transform:translate(-3%,-2%) rotate(-13deg)}#nv .right:hover{transform:translate(3%,-2%) rotate(13deg)}#nv .center:hover{transform:translateY(-2%)}
 #nv .section{padding-top:clamp(60px,8cqw,110px)}
 #nv .bank{justify-content:space-between;gap:18px;border-block:1px solid var(--rule);padding:24px 0;font-size:clamp(12px,1.3cqw,16px);font-weight:600;margin-top:clamp(42px,5cqw,75px);flex-wrap:wrap}
 #nv h2{font-size:clamp(34px,4.85cqw,64px);font-weight:700;letter-spacing:-.061em;line-height:1.07;text-wrap:balance}
@@ -57,7 +63,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0}body:foc
 #nv .closing h2{margin-bottom:18px}#nv .closing .btn{display:inline-flex;margin-top:26px}
 #nv .foot{justify-content:space-between;padding:24px 0;font-weight:600;font-size:14px}
 @container nv (max-width:820px){#nv .bank{justify-content:center;gap:12px 22px}#nv .gallery{grid-template-columns:1fr 1fr}#nv .art .ph{width:71%;left:13%;top:18%}#nv .nav{font-size:13px}#nv .links{gap:15px}#nv .copy{padding:25px}#nv .bank{font-size:14px}}
-@container nv (max-width:680px){#nv .links{order:3;justify-content:space-between;width:100%;border-top:1px solid var(--rule);padding:12px 0;gap:6px}#nv .nav{flex-wrap:wrap;padding-top:5px}#nv .logo{font-size:22px}#nv .split{grid-template-columns:1fr;gap:22px}#nv .product{grid-template-columns:1fr;border-radius:19px;margin-top:20px}#nv .art{grid-row:1;min-height:0;height:57cqw;max-height:300px}#nv .art .icon{width:37%;max-width:184px}#nv .art .ph{width:46%;top:12%;left:27%}#nv .copy{padding:20px 22px 29px}#nv .copy h3{font-size:32px;margin-top:7px}#nv .study{grid-template-columns:1fr;gap:20px}#nv .fan{width:98%}#nv .glass b{font-size:3.3cqw}#nv .ph{box-shadow:0 0 0 1px #999,0 0 0 2px #565656,0 14px 22px -9px #0004}#nv .action{gap:17px;font-size:14px}#nv .btn{padding:0 18px}#nv h1{font-size:9.25cqw;margin:15px auto 18px}#nv[lang=de] h1{font-size:8.6cqw}#nv .intro{padding-top:32px}#nv .gallery{gap:26px 14px}#nv .tile{aspect-ratio:1.32}#nv .tile img{width:52%}#nv .game p{font-size:14px}#nv .closing{margin-top:48px}#nv .bank{font-size:13px;gap:10px 15px}#nv .stack{grid-column:1/-1}}
+@container nv (max-width:680px){#nv .links{order:3;justify-content:space-between;width:100%;border-top:1px solid var(--rule);padding:12px 0;gap:6px}#nv .nav{flex-wrap:wrap;padding-top:5px}#nv .logo{font-size:22px}#nv .split{grid-template-columns:1fr;gap:22px}#nv .product{grid-template-columns:1fr;border-radius:19px;margin-top:20px}#nv .art{grid-row:1;min-height:0;height:57cqw;max-height:300px}#nv .art .icon{width:37%;max-width:184px}#nv .art .ph{width:46%;top:12%;left:27%}#nv .copy{padding:20px 22px 29px}#nv .copy h3{font-size:32px;margin-top:7px}#nv .study{grid-template-columns:1fr;gap:20px}#nv .fan{width:100%}#nv .fan .ph{box-shadow:0 0 0 1px #999,0 0 0 1.5px #565656,0 10px 15px -6px #0003}#nv .glass b{font-size:3.3cqw}#nv .ph{box-shadow:0 0 0 1px #999,0 0 0 2px #565656,0 14px 22px -9px #0004}#nv .action{gap:17px;font-size:14px}#nv .btn{padding:0 18px}#nv h1{font-size:9.25cqw;margin:15px auto 18px}#nv[lang=de] h1{font-size:8.6cqw}#nv .intro{padding-top:32px}#nv .gallery{gap:26px 14px}#nv .tile{aspect-ratio:1.32}#nv .tile img{width:52%}#nv .game p{font-size:14px}#nv .closing{margin-top:48px}#nv .bank{font-size:13px;gap:10px 15px}#nv .stack{grid-column:1/-1}}
 @container nv (max-width:390px){#nv .links{font-size:12px}#nv .action{gap:12px;font-size:13px}#nv .intro .small{font-size:11.5px}#nv .gallery{grid-template-columns:1fr}#nv .tile{aspect-ratio:2.4}#nv .tile img{width:29%}#nv .btn{padding:0 15px}#nv .lead{font-size:15px}}
 @media(prefers-reduced-motion:reduce){#nv *{transition:none!important;animation:none!important}}
 #nv .glass,#nv .art{grid-template-columns:minmax(0,1fr)}

@@ -51,9 +51,17 @@ try {
           if(el.scrollWidth>el.clientWidth+2) failed.push(el.className||el.tagName)
         }
         const phones=[...document.querySelectorAll('.fan .ph')].map(e=>e.getBoundingClientRect())
+        const anchors=[...document.querySelectorAll('.fan a')]
+        if(anchors.map(a=>a.hash).join(',')!=='#ski,#tasma,#yogurt,#coffee')failed.push('hero order')
+        if(phones.some((b,i)=>i>0&&phones[i-1].x>=b.x))failed.push('hero layout')
         if(phones.some(b=>b.left<0||b.right>innerWidth||b.width<50))failed.push('phone')
         return failed
       })
+      if(locale==='en' && [390,1440].includes(width)){
+        await page.locator('.fan').scrollIntoViewIfNeeded()
+        const frame=await page.locator('.fan').boundingBox()
+        console.log('FRAME'+width,(await page.screenshot({clip:{x:frame.x-8,y:frame.y-12,width:frame.width+16,height:frame.height+32},type:'jpeg',quality:81})).toString('base64'))
+      }
       if(problems.length) bad.push([locale,width,problems])
       console.log(locale,width,problems.length?'check '+problems.join(','):'OK')
       if([390,1440].includes(width)) await page.screenshot({path:'screenshots/'+locale+'-'+width+'.png',fullPage:true})

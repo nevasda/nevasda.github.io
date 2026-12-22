@@ -1,18 +1,69 @@
-name: Check store screenshots
+name: Check portfolio
 on:
   push:
-    branches: [portfolio/preflight]
+    branches: [main, portfolio/preflight]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  preview:
+  browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 10
     steps:
-      - name: Inspect public iPhone screenshots for the portfolio
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1
+      - name: Validate EN and DE on desktop and mobile
         run: |
-          curl --retry 2 -fsS 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7e/23/05/7e2305ba-3db9-b8b9-1b08-0decc21c879c/capsule_coffee_EN_5.png/460x0w.webp' -o grind.webp
-          curl --retry 2 -fsS 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/db/be/6e/dbbe6e53-b2cf-95ea-3c94-dc4ecbd6e496/capsule_coffee_EN_6.png/460x0w.webp' -o beans.webp
-          for game in grind beans; do
-            echo "$game $(base64 -w0 "$game.webp")"
-          done
+          python3 -m http.server 4182 --bind 127.0.0.1 >/dev/null 2>&1 &
+          node .github/check.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-screenshots
+          path: screenshots/
+          retention-days: 7
+          if-no-files-found: warn
+  live:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm the deployed Pages content matches this revision
+        run: |
+          node --input-type=module <<'JS'
+          import { readFile, readdir } from 'node:fs/promises'
+          import { setTimeout as sleep } from 'node:timers/promises'
+          const base = 'https://nevasda.github.io/'
+          const paths = ['index.html','de/index.html','styles.css','favicon.svg','sitemap.xml','robots.txt','portfolio-en.pdf','portfolio-de.pdf',...(await readdir('assets')).map(x=>'assets/'+x)]
+          const pending = new Set(paths)
+          for(let attempt=0;attempt<30 && pending.size;attempt++){
+            const toCheck = pending.has('index.html') ? ['index.html'] : [...pending]
+            await Promise.all(toCheck.map(async file=>{
+              const path=file.replace(/index\.html$/,'')
+              try{
+                const r=await fetch(base+path+'?rev='+process.env.GITHUB_SHA.slice(0,12)+'-'+attempt,{signal:AbortSignal.timeout(12000)})
+                const data=Buffer.from(await r.arrayBuffer())
+                if (r.ok && data.equals(await readFile(file))) {
+                  console.log(r.status,base+path,data.byteLength)
+                  pending.delete(file)
+                } else console.log('Waiting for current file',file,r.status)
+              }catch(e){console.log(file,e.message)}
+            }))
+            if(pending.size && (toCheck.length>1||pending.has('index.html'))) await sleep(12000)
+          }
+          if(pending.size) throw Error('Not deployed: '+[...pending].join(', '))
+          for(const page of ['', 'de/']){
+            const response=await fetch(base+page,{cache:'no-store'})
+            const html=await response.text()
+            console.log(response.status, response.url, html.match(/<title>(.+?)<\/title>/)?.[1])
+            if(!response.ok||!html.includes('id="products"')||!html.includes('id="contact"'))throw Error('Missing live portfolio')
+          }
+          JS
