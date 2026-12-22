@@ -51,6 +51,9 @@ try {
           if(el.scrollWidth>el.clientWidth+2) failed.push(el.className||el.tagName)
         }
         const phones=[...document.querySelectorAll('.fan .ph')].map(e=>e.getBoundingClientRect())
+        const anchors=[...document.querySelectorAll('.fan a')]
+        if(anchors.map(a=>a.hash).join(',')!=='#ski,#tasma,#yogurt,#coffee')failed.push('hero order')
+        if(phones.some((b,i)=>i>0&&phones[i-1].x>=b.x))failed.push('hero layout')
         if(phones.some(b=>b.left<0||b.right>innerWidth||b.width<50))failed.push('phone')
         return failed
       })
