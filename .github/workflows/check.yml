@@ -11,28 +11,8 @@ jobs:
     steps:
       - name: Inspect public iPhone screenshots for the portfolio
         run: |
-          node --input-type=module <<'JS'
-          import {execFileSync as run} from 'node:child_process'
-          import {writeFileSync as write,readFileSync as read} from 'node:fs'
-          const apps=["https://apps.apple.com/us/app/ski-resort-empire-tycoon/id6843749334","https://apps.apple.com/us/app/capsule-coffee-factory-tycoon/id6841648311"]
-          for(const [id,url] of apps.entries()){
-            const html=await (await fetch(url)).text()
-            const data=html.replaceAll('\\/','/')
-            const shots=[...new Set([...data.matchAll(/https:\/\/is\d+-ssl.mzstatic.com\/image\/thumb\/[^\s"']+?\.(?:png|jpeg|jpg)\//gi)].map(m=>m[0]).filter(v=>v.includes('PurpleSource')||v.includes('Purple')&&!v.includes('AppIcon')))]
-            console.log(id,html.length,shots.length)
-            let i=0
-            for(const prefix of shots.slice(0,12)){
-              let r=await fetch(prefix+'460x0w.webp')
-              if(!r.ok)r=await fetch(prefix+'460x0w.jpg')
-              if(!r.ok){console.log(r.status,prefix);continue}
-              let b=Buffer.from(await r.arrayBuffer())
-              const path=id+'-'+i+'.webp'
-              write(path,b)
-              console.log('SOURCE',path,prefix,r.url,b.length)
-              i++
-            }
-          }
-          JS
-          sudo apt-get -qq install -y imagemagick >/dev/null
-          montage *.webp -tile 6x -geometry '138x300+2+2' -quality 83 preview.jpg
-          echo "PREVIEW $(base64 -w0 preview.jpg)"
+          curl --retry 2 -fsS 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/8b/6e/be/8b6ebe2e-acee-293b-b2f0-ed73e3528930/EN_01.png/460x0w.webp' -o ski.webp
+          curl --retry 2 -fsS 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2b/4c/09/2b4c09c5-cc6a-27ac-4229-8cde58cc0163/capsule_coffee_EN_8.png/460x0w.webp' -o coffee.webp
+          for game in ski coffee; do
+            echo "$game $(base64 -w0 "$game.webp")"
+          done
