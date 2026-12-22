@@ -11,8 +11,8 @@ jobs:
     steps:
       - name: Inspect public iPhone screenshots for the portfolio
         run: |
-          curl --retry 2 -fsS 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/8b/6e/be/8b6ebe2e-acee-293b-b2f0-ed73e3528930/EN_01.png/460x0w.webp' -o ski.webp
-          curl --retry 2 -fsS 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2b/4c/09/2b4c09c5-cc6a-27ac-4229-8cde58cc0163/capsule_coffee_EN_8.png/460x0w.webp' -o coffee.webp
-          for game in ski coffee; do
+          curl --retry 2 -fsS 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7e/23/05/7e2305ba-3db9-b8b9-1b08-0decc21c879c/capsule_coffee_EN_5.png/460x0w.webp' -o grind.webp
+          curl --retry 2 -fsS 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/db/be/6e/dbbe6e53-b2cf-95ea-3c94-dc4ecbd6e496/capsule_coffee_EN_6.png/460x0w.webp' -o beans.webp
+          for game in grind beans; do
             echo "$game $(base64 -w0 "$game.webp")"
           done
